@@ -141,3 +141,34 @@ The Knowledge Base Search Engine is an intelligent system powered by Retrieval-A
 5. **User Asks a Query** → The query is embedded and compared against stored vectors to find similar chunks.
 6. **RAG Pipeline** → The retrieved chunks + query are sent to the LLM for contextual answer generation.
 7. **Response Delivery** → The final summarized answer is displayed to the user in Streamlit UI (optionally with TTS).
+
+## 🧠 Tech Stack
+
+### Frontend
+- **Streamlit** — Interactive web interface for file upload, query input, and text-to-speech playback
+- **gTTS (Google Text-to-Speech)** — Converts model responses into audible speech output
+
+### Backend / Core Logic
+- **LangChain Framework** — For chaining LLMs, embeddings, prompts, and vector databases
+- **FAISS (Facebook AI Similarity Search)** — Vector database for storing and retrieving text embeddings efficiently
+- **PyPDFLoader (LangChain Community)** — Loads and parses PDF content into text documents
+- **RecursiveCharacterTextSplitter** — Splits documents into manageable text chunks for embedding creation
+
+### LLMs (Large Language Models)
+- **Google Gemini Models** via `langchain_google_genai`
+  - `gemini-2.5-flash`
+  - `gemini-2.5-flash-lite`
+  - `gemini-2.5-flash-lite-preview`
+- **Groq Cloud GPT-OSS 120B** via `langchain_groq`
+
+### Embeddings
+- **Google Generative AI Embeddings** (`models/text-embedding-004`) for converting text into high-dimensional vectors
+
+### Environment & Utilities
+- **dotenv** — Securely loads API keys from `.env` file
+- **hashlib & JSON** — Used for file hashing and file ID management to avoid duplicate embeddings
+- **tempfile / pathlib / io / os** — Handles file operations and temporary storage
+
+### Storage
+- **Local FAISS Index** — Saves embeddings persistently in `faiss_index/` directory
+- **JSON File Storage** — Maintains `file_ids.json` to track uploaded PDFs and avoid redundant re-embedding
